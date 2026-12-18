@@ -1103,7 +1103,7 @@ var don = true;
 function pause(z) {
   var button = document.getElementById("pause");
   //console.clear();
-  //console.log(z.key);
+  console.log(z.key);
   if (z.which === 13) {
     play("play");
     button.value = "";
