@@ -833,7 +833,7 @@ function truth(x) {
   }
 }
 //https://drive.google.com/file/d/1xyAPUFcbAynnk1o4qxlpqHh9XtMVtN8M/view?usp=share_link
-// Share-link prefix. Build full urls with driveUrl(id) (see core.js).
+// Share-link prefix (a viewer page, not playable). Playable urls come from driveUrl(id) in core.js.
 var basedocs = "https://drive.google.com/file/d/";
 //var idk = getCookie("currenturl");
 var idk = (checkCookie("currenturl") === false) ? setCookie("currenturl", `${driveUrl("1-p9p996lJi18sxqDk8H12BKBT1L7_Ybg")}`) : getCookie("currenturl");
