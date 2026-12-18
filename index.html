@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>AO3</title>
+  <link rel="icon" type="image/png" href="https://archiveofourown.org/images/ao3_logos/logo_42.png"/>
+  <link href="style.css" rel="stylesheet" type="text/css" />
+  <link href="print.css" media="print" rel="stylesheet"/>
+</head>
+<!--https://archiveofourown.org/works/10079948/chapters/22464881?view_adult=true
+  https://chyoa.com/chapter/Why-yes%2C-yes-it-is-a-man%E2%80%A6.1087156
+  https://chyoa.com/story/Peach-Elixir.50402
+  https://chyoa.com/chapter/End-Lock-down.835562
+  https://chyoa.com/chapter/Your-everyday-sibling-conversation.350129
+  https://reddit-image-viewer.vercel.app/
+  https://archiveofourown.org/works/49878610
+-->
+<body>
+  <h1 id="giant" onclick="giant();">Click me for instructions! :)</h1>
+  <h2 id="AH">No?</h2>
+  <!--<a href="https://cipherexperiment.philipkeesee.repl.co/sofaraway.mp3" onclick="randomize();" id="mark">Hi!</a>-->
+  <select style="display: none;" id="test" oninput="neg(value);">
+    <option value="testy">.@ ;}(_ :!^"^ R+=] =_ _=} },*}*ZQ</option>
+    <option value="37824113">{;+-&}( p</option>
+  </select>
+  <a href="https://archiveofourown.org/works/16186436/chapters/37824113?view_adult=true.html" download="/works/16186436/chapters/37824113?view_adult=true.html" id="link">37824113</a>
+  <!--
+  <select id="selec" style="display: none;">
+    <option value="Works">Works</option>
+    <option value="Search">Search</option>
+  </select>
+  -->
+  <div id="upload-container">
+    <div id="upload-border">
+      <nobr>
+        <input type="text" id="upload-name" disabled="true" />
+        <button id="upload-button">upload</button>
+      </nobr>
+    </div>
+    <input type="file" id="hidden-upload" style="display:none"/>
+  </div>
+  <select id="readingList" onchange="console.log(value);" oninput="rl(value);"></select>
+  <form id="readingListForm" action="script.js" method="GET" onsubmit="return modRL(document.getElementById('input').value, document.getElementById('select').value);">
+    <input type="text" id="input" accesskey="k"/>
+    <br/>
+    <select id="select">
+      <option id="Add" value="1">Add</option>
+      <option id="Sub" value="0">Remove</option>
+      <option id="All" value="2">Delete List</option>
+    </select>
+    <br/>
+    <button id="listSubmit" value="submit">Submit</button>
+  </form>
+  <div id="demo" ondblclick="biggen();" onclick="first(event);" style=""></div>
+  <br/>
+  <button accesskey="w" onkeydown="pause(event);" id="pause" value="" ondblclick="play(value);" contenteditable="true" onclick="truth('v');">insert desired action here.</button>
+  <br/>
+  <audio onended="hum(document.getElementById('output').getAttribute('loop'));" ondurationchange="wait(false);" src="" controls id="output" data-which="n"></audio>
+  <u id="iframe"></u>
+  <bdo id="hm">n</bdo>
+  <button id="cookiedown" onclick="merica();" accesskey="z" style="position: absolute; left: 50px; top: 50px;">J</button>
+  <script src="core.js"></script>
+  <script src="script.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Slackside+One&display=swap" rel="stylesheet">
+</body>
+
+</html>

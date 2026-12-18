@@ -1,0 +1,26 @@
+@media print {
+  /* All your print styles go here */
+  #giant, 
+  #test, 
+  #link, 
+  #upload-container, 
+  #pause, 
+  #output {
+    display: none;
+  }
+  html, body {
+    background-color: white;
+    color: black;
+  }
+  p {
+    white-space: pre-wrap;
+    text-overflow: ellipsis;
+    color: black;
+  }
+  em {
+    color: red;
+  }
+  strong {
+    color: darkviolet;
+  }
+}
