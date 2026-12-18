@@ -310,6 +310,10 @@ function textNodesUnder(node){
 function neg(x) {
   var cur = parseAo3Link(getCookie("origlink"));
   if (!cur || !/^\d+$/.test(String(x))) return;
+  // Update the link under the title right away, built from the chapter id,
+  // with ?view_adult=true so AO3's adult-content notice is skipped. This
+  // happens even if the fetch below fails, so the link is always usable.
+  setCookie("origlink", shower([cur.work, String(x)]));
   loadStory({ work: cur.work, chapter: String(x) });
 }
 
@@ -1103,7 +1107,7 @@ var don = true;
 function pause(z) {
   var button = document.getElementById("pause");
   //console.clear();
-  console.log(z.key);
+  //console.log(z.key);
   if (z.which === 13) {
     play("play");
     button.value = "";
