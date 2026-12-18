@@ -307,15 +307,27 @@ function textNodesUnder(node){
 
 
 
-function neg(x) {
-  var cur = parseAo3Link(getCookie("origlink"));
-  if (!cur || !/^\d+$/.test(String(x))) return;
-  // Update the link under the title right away, built from the chapter id,
-  // with ?view_adult=true so AO3's adult-content notice is skipped. This
-  // happens even if the fetch below fails, so the link is always usable.
-  setCookie("origlink", shower([cur.work, String(x)]));
-  loadStory({ work: cur.work, chapter: String(x) });
+// Rebuild the link under the title from the selected chapter id.
+// ?view_adult=true skips AO3's adult-content notice.
+function updateChapterLink() {
+  var sel = document.getElementById("test");
+  var work = currentWorkId();
+  var x = String(sel.value);
+  if (!work || !/^\d+$/.test(x)) return false;
+  setCookie("origlink", shower([work, x]));
+  return true;
 }
+
+function neg(x) {
+  if (!updateChapterLink()) return;
+  loadStory({ work: currentWorkId(), chapter: String(x) });
+}
+
+// Keep the link in step with the drop-down however it is used
+// (opening it, clicking, arrow keys, picking an option).
+["input", "change", "click", "focus", "keyup"].forEach(function(evt) {
+  document.getElementById("test").addEventListener(evt, updateChapterLink);
+});
 
 //console.log(gemt(bot[Math.round(Math.random() * (bot.length - 1))]));
 
@@ -384,7 +396,7 @@ switch (curl) {
     curl = setCookie("cu", document.getElementById("output").src);
     break;
   default:
-    document.getElementById("output").setAttribute("src", getCookie("cu"));
+    document.getElementById("output").setAttribute("src", upgradeAudioUrl(getCookie("cu")));
     break;
 }
 
@@ -821,9 +833,10 @@ function truth(x) {
   }
 }
 //https://drive.google.com/file/d/1xyAPUFcbAynnk1o4qxlpqHh9XtMVtN8M/view?usp=share_link
-var basedocs = "https://docs.google.com/uc?export=open&id=";
+// Share-link prefix. Build full urls with driveUrl(id) (see core.js).
+var basedocs = "https://drive.google.com/file/d/";
 //var idk = getCookie("currenturl");
-var idk = (checkCookie("currenturl") === false) ? setCookie("currenturl", `${basedocs}1-p9p996lJi18sxqDk8H12BKBT1L7_Ybg`) : getCookie("currenturl");
+var idk = (checkCookie("currenturl") === false) ? setCookie("currenturl", `${driveUrl("1-p9p996lJi18sxqDk8H12BKBT1L7_Ybg")}`) : getCookie("currenturl");
 switch (idk) {
   case "":
     //console.clear();
@@ -849,7 +862,7 @@ if (chose === 0) {
 } else if (chose === 2) {
   gulp = Math.round(Math.random() * chance);
   if (gulp === 69) {
-    MY_URL = basedocs + sus[Math.round(Math.random() * (sus.length - 1))];
+    MY_URL = driveUrl(sus[Math.round(Math.random() * (sus.length - 1))]);
   } else {
     if (getCookie("cu") != "") {
       MY_URL = getCookie("cu");
@@ -1166,7 +1179,7 @@ function pause(z) {
       case 50:
         document.getElementById("output").setAttribute("data-which", "s");
 
-        document.getElementById("output").setAttribute("src", basedocs + sus[Math.round(Math.random() * (sus.length - 1))]);
+        document.getElementById("output").setAttribute("src", driveUrl(sus[Math.round(Math.random() * (sus.length - 1))]));
         until--;
         break;
       default:
@@ -1386,7 +1399,7 @@ function hum(x) {
         wait(true);
         break;
       case "s":
-        document.getElementById("output").setAttribute("src", basedocs + sus[Math.round(Math.random() * (sus.length - 1))]);
+        document.getElementById("output").setAttribute("src", driveUrl(sus[Math.round(Math.random() * (sus.length - 1))]));
         until = 49;
         wait(true);
         break;
@@ -1639,7 +1652,7 @@ function randomize() {
     gulp = Math.round(Math.random() * chance);
     if(gulp === 69) {
       document.getElementById("output").setAttribute("data-which", "s");
-      return basedocs + sus[Math.round(Math.random() * (sus.length - 1))];
+      return driveUrl(sus[Math.round(Math.random() * (sus.length - 1))]);
     } else {
       randomize();
     }

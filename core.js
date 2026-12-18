@@ -29,9 +29,11 @@ if (CUSTOM_PROXY) {
 var FETCH_TIMEOUT_MS = 15000;
 var RETRY_ROUNDS = 2; // extra passes over every proxy after the first one
 
-// Ways to ask Google Drive for the same file. If one is blocked or throttled,
-// the next one is tried automatically.
+// Ways to ask Google Drive for the same file. The first is the share-link format
+// you asked for; if a browser can't play it (it is a web page, not a media
+// file) or Google throttles it, the next one is tried automatically.
 var DRIVE_VARIANTS = [
+  function(id) { return "https://drive.google.com/file/d/" + id + "/view?usp=share_link"; },
   function(id) { return "https://docs.google.com/uc?export=open&id=" + id; },
   function(id) { return "https://drive.usercontent.google.com/download?id=" + id + "&export=download"; },
   function(id) { return "https://drive.google.com/uc?export=download&id=" + id; }
@@ -123,6 +125,7 @@ function canonicalUrl(ref) {
 /* ---------- 3. Fetching ---------------------------------------------------- */
 
 var htmlCache = {};
+var currentWork = ""; // work id of the story on screen
 var lastGoodProxy = 0;
 var loadToken = 0;
 
@@ -399,8 +402,16 @@ function renderWork(info, ref) {
 
   // Remember which work/chapter this is (neg() and reload use it)
   var work = info.work || (ref && ref.work) || "";
-  var chapter = info.chapter || (ref && ref.chapter) || "";
-  if (work) setCookie("origlink", shower([work, chapter]));
+  var chapter = (ref && ref.chapter) || info.chapter || ""; // what you asked for wins
+  if (work) {
+    currentWork = work;
+    setCookie("origlink", shower([work, chapter]));
+  }
+  if (chapter) {
+    for (var k = 0; k < test.options.length; k++) {
+      if (test.options[k].value === chapter) test.selectedIndex = k;
+    }
+  }
 
   // Font settings
   var fs = getCookie("fs");
@@ -456,6 +467,16 @@ function driveIdFromUrl(src) {
   return m ? m[1] : "";
 }
 
+function driveUrl(id) {
+  return DRIVE_VARIANTS[0](id);
+}
+
+// A saved url from before (docs.google.com/uc?...) becomes the new format.
+function upgradeAudioUrl(src) {
+  var id = driveIdFromUrl(src);
+  return (id && driveVariantOf(src) === 1) ? driveUrl(id) : src;
+}
+
 // Which DRIVE_VARIANTS entry produced this url? (-1 = none)
 function driveVariantOf(src) {
   var id = driveIdFromUrl(src);
@@ -464,4 +485,12 @@ function driveVariantOf(src) {
     if (String(src).indexOf(DRIVE_VARIANTS[i](id)) === 0) return i;
   }
   return -1;
+}
+
+
+// Work id for the story on screen (falls back to the saved link).
+function currentWorkId() {
+  if (currentWork) return currentWork;
+  var ref = parseAo3Link(getCookie("origlink"));
+  return ref ? ref.work : "";
 }
